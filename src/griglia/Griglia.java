@@ -212,6 +212,22 @@ public class Griglia<T> implements Iterable<T> {
 
     /** La griglia riga per riga, con un punto per le caselle vuote e i valori scritti con il loro toString. */
     @Override
+    public String toString() {
+        StringBuilder s = new StringBuilder();
+        for (int r = 0; r < getRighe(); r++) {
+            for (int c = 0; c < getColonne(); c++) {
+                T x = get(r, c);
+                s.append(c == 0 ? "" : " ").append(x == null ? "." : x.toString());
+            }
+            s.append("\n");
+        }
+        return s.toString();
+    }
+
+    
+    
+    
+    @Override
     public Iterator<T> iterator() {
         List<T> pieni = new ArrayList<>();
         for (T x : caselle) {
